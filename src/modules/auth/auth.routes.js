@@ -5,7 +5,8 @@ import {
     uploadCoverImages,
     uploadProfileImage,
     removeProfileImage,
-    visitProfile
+    visitProfile,
+    updatePassword
 } from "./auth.controller.js";
 
 import { authMiddleware } from "../../middleware/auth.middleware.js";
@@ -41,5 +42,8 @@ router.get(
     authMiddleware,
     visitProfile
 );
+
+// -------------------
+router.patch("/updatePassword", authMiddleware, updatePassword);
 
 export default router;

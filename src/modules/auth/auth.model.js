@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+
 import bcrypt from "bcrypt";
 
 const userSchema = new mongoose.Schema({
@@ -29,12 +30,12 @@ const userSchema = new mongoose.Schema({
     },
 
     coverImages: {
-        type: [String],   
+        type: [String],
         default: []
     },
 
     gallery: {
-        type: [String],   
+        type: [String],
         default: []
     },
 
@@ -57,5 +58,13 @@ userSchema.pre("save", function (next) {
     }
     next();
 });
+
+userSchema.index(
+    { createdAt: 1 },
+    {
+        expireAfterSeconds: 86400,
+        partialFilterExpression: { isVerified: false }
+    }
+);
 
 export const User = mongoose.model("User", userSchema);
