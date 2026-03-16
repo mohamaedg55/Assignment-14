@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-
 import bcrypt from "bcrypt";
 
 const userSchema = new mongoose.Schema({
@@ -16,6 +15,16 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: [true, "Password is required"]
     },
+
+    is2FAEnabled: {
+        type: Boolean,
+        default: false
+    },
+    twoFAOTP: String,
+    twoFAOTPExpires: Date,
+
+    resetPasswordOTP: String,
+    resetPasswordExpires: Date,
 
     otp: String,
     otpExpires: Date,
@@ -58,13 +67,5 @@ userSchema.pre("save", function (next) {
     }
     next();
 });
-
-userSchema.index(
-    { createdAt: 1 },
-    {
-        expireAfterSeconds: 86400,
-        partialFilterExpression: { isVerified: false }
-    }
-);
 
 export const User = mongoose.model("User", userSchema);
